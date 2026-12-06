@@ -64,9 +64,10 @@
   border-color: var(--fp-accent);
 }
 
+/* Browsers dim placeholders by default, which breaks contrast. */
 .fp-input::placeholder {
-  color: var(--fp-text-muted);
-  opacity: 0.8;
+  color: var(--fp-text-faint);
+  opacity: 1;
 }
 
 .fp-card {
@@ -190,6 +191,12 @@
   background: var(--fp-active-bg);
   border-left-color: var(--fp-accent);
   font-weight: 600;
+}
+
+/* Prose blocks only, so headings, tables and code blocks keep their sizes.
+   Zero specificity lets a host keep its own size for a block. */
+:where(.fp-prose) :where(p, li, dt, dd, blockquote) {
+  font-size: var(--fp-size-prose);
 }
 
 .fp-prose a {

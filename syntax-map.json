@@ -5,7 +5,7 @@
       "token": "red",
       "cssVariable": "--fp-syn-red",
       "textMateScopes": ["string.quoted", "constant.character.escape"],
-      "pandocClasses": ["st"],
+      "pandocClasses": ["st", "ch", "ss", "sc", "er"],
       "webClasses": ["tok-string"]
     },
     {
@@ -26,35 +26,35 @@
       "token": "cyan",
       "cssVariable": "--fp-syn-cyan",
       "textMateScopes": ["entity.name.type.kernel", "variable.other.placeholder", "variable.other.hole"],
-      "pandocClasses": ["dt", "va"],
+      "pandocClasses": ["dt", "an", "re"],
       "webClasses": ["tok-dist", "tok-placeholder", "tok-hole", "tok-ident-binding"]
     },
     {
       "token": "blue",
       "cssVariable": "--fp-syn-blue",
-      "textMateScopes": ["constant.language", "constant.other.set", "variable.other.member"],
-      "pandocClasses": ["cn", "at"],
+      "textMateScopes": ["constant.language", "constant.other.set", "entity.name.function.set-constructor", "variable.other.member"],
+      "pandocClasses": ["cn", "at", "vs", "ex"],
       "webClasses": ["tok-set", "tok-const"]
     },
     {
       "token": "purple",
       "cssVariable": "--fp-syn-purple",
       "textMateScopes": ["keyword", "entity.name.function.measure", "entity.name.function.analysis", "entity.name.function.higher-order", "variable.language"],
-      "pandocClasses": ["kw", "cf", "op", "bu"],
+      "pandocClasses": ["kw", "cf", "bu", "im", "pp", "va"],
       "webClasses": ["tok-keyword", "tok-special", "tok-mop", "tok-reserved"]
     },
     {
       "token": "comment",
       "cssVariable": "--fp-syn-comment",
       "textMateScopes": ["comment"],
-      "pandocClasses": ["co", "do", "an", "cv", "in"],
+      "pandocClasses": ["co", "do", "cv", "in", "al", "wa"],
       "webClasses": ["tok-comment"]
     }
   ],
   "neutral": {
     "cssVariable": "--fp-text",
     "textMateScopes": ["variable.other", "keyword.operator"],
-    "pandocClasses": [],
+    "pandocClasses": ["op", "ot"],
     "webClasses": ["tok-ident", "tok-op"]
   }
 }
