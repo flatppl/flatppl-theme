@@ -193,7 +193,9 @@
   font-weight: 600;
 }
 
-.fp-prose {
+/* Prose blocks only, so headings, tables and code blocks keep their sizes.
+   Zero specificity lets a host keep its own size for a block. */
+:where(.fp-prose) :where(p, li, dd, blockquote) {
   font-size: var(--fp-size-prose);
 }
 
