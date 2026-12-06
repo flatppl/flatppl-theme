@@ -4,6 +4,7 @@ import { basename, dirname, join, parse, relative, resolve, sep } from "node:pat
 
 const REPOSITORY = "https://github.com/flatppl/flatppl-theme";
 const REQUIRED_FILES = [
+  "404.html",
   "assets/android-chrome-192x192.png",
   "assets/android-chrome-512x512.png",
   "assets/apple-touch-icon.png",
@@ -12,10 +13,12 @@ const REQUIRED_FILES = [
   "assets/favicon.ico",
   "assets/logo-original.png",
   "assets/logo.svg",
+  "assets/og-image.png",
   "assets/site.webmanifest",
   "assets/wordmark.svg",
   "components.css",
   "footer.html",
+  "head-meta.html",
   "header.html",
   "LICENSE.md",
   "LICENSES/CC-BY-4.0.txt",

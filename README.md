@@ -18,6 +18,8 @@ consumer build must remain self-contained and reproducible.
 - `syntax-map.json` maps grammar scopes and host classes to syntax tokens.
 - `components.css` defines shared controls and prose components.
 - `header.html` and `footer.html` define the product shell fragments.
+- `head-meta.html` holds the description, link-card and canonical tags.
+- `404.html` is the shared page for missing URLs.
 - `shell.css` and `shell.js` style and operate the product shell.
 - `assets/` contains the brand mark, wordmark, original art, and favicon set.
 - `scripts/` builds and verifies the release bundle.
@@ -26,6 +28,34 @@ Host adapters must set `data-fp-active="site|spec|learn|play|docs"` on the root
 element. `shell.js` then adds `aria-current="page"` to the active product link.
 Load `shell.js` synchronously in the document head to apply the saved theme
 before rendering.
+
+Body text in `.fp-prose` uses `--fp-size-prose`. Every text token reaches
+WCAG AA contrast (4.5:1) on `--fp-bg`, `--fp-surface` and `--fp-surface-2` in
+both themes, and `test/contrast.test.ts` checks this.
+
+### Page metadata
+
+Put `head-meta.html` in each page head and fill its placeholders with
+HTML-escaped values:
+
+- `{{title}}`: the page title without the site suffix.
+- `{{description}}`: one sentence about the page.
+- `{{url}}`: the absolute canonical URL of the page.
+- `{{image}}`: the absolute URL of the site's copy of `assets/og-image.png`.
+
+`assets/og-image.png` is the 1200x630 link-card image. Run `bun run og-image`
+with `rsvg-convert` installed to rebuild it from `assets/logo-master.svg`.
+
+### Missing pages
+
+Publish `404.html` at the site root. GitHub Pages serves it for every missing
+URL at any path depth, so its links are absolute or root-relative. Fill its
+placeholders, and replace `<!-- flatppl-theme:header -->` and
+`<!-- flatppl-theme:footer -->` with `header.html` and `footer.html`:
+
+- `{{active}}`: the `data-fp-active` value of the site.
+- `{{theme}}`: the root-relative path of the site's bundle copy, without a
+  trailing slash, such as `/theme`.
 
 ## Development
 

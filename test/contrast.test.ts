@@ -2,7 +2,10 @@ import { describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const syntaxTokens = ["red", "yellow", "green", "cyan", "blue", "purple", "comment"];
+const syntaxTokens = ["red", "yellow", "green", "cyan", "blue", "purple", "comment"].map((token) => `syn-${token}`);
+const textTokens = ["text", "text-strong", "text-muted", "text-faint", "accent"];
+// Code blocks sit on surface and inline code on surface-2.
+const backgrounds = ["bg", "surface", "surface-2"];
 
 function luminance(hex: string): number {
   const channels = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16) / 255);
@@ -22,27 +25,38 @@ function variables(block: string): Map<string, string> {
   return new Map([...block.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})/gi)].map((match) => [match[1], match[2]]));
 }
 
-describe("syntax palette", () => {
-  test("each syntax colour meets WCAG AA on the ground and raised surface", async () => {
-    const css = await readFile(resolve(import.meta.dir, "..", "tokens.css"), "utf8");
-    const light = variables(css.match(/:root\s*{([\s\S]*?)\n}/)?.[1] ?? "");
-    const dark = variables(css.match(/:root\[data-theme="dark"\]\s*{([\s\S]*?)\n}/)?.[1] ?? "");
-    const failures: string[] = [];
+async function palettes(): Promise<[string, Map<string, string>][]> {
+  const css = await readFile(resolve(import.meta.dir, "..", "tokens.css"), "utf8");
+  const light = variables(css.match(/:root\s*{([\s\S]*?)\n}/)?.[1] ?? "");
+  const dark = variables(css.match(/:root\[data-theme="dark"\]\s*{([\s\S]*?)\n}/)?.[1] ?? "");
+  return [["light", light], ["dark", dark]];
+}
 
-    for (const [name, palette] of [["light", light], ["dark", dark]] as const) {
-      for (const backgroundName of ["bg", "surface"]) {
-        const background = palette.get(`--fp-${backgroundName}`);
-        if (!background) {
-          failures.push(`${name} ${backgroundName} is missing`);
-          continue;
-        }
-        for (const token of syntaxTokens) {
-          const colour = palette.get(`--fp-syn-${token}`);
-          if (!colour) failures.push(`${name} ${token} is missing`);
-          else if (contrast(colour, background) < 4.5) failures.push(`${name} ${token} on ${backgroundName}`);
-        }
+async function failuresFor(tokens: string[]): Promise<string[]> {
+  const failures: string[] = [];
+  for (const [name, palette] of await palettes()) {
+    for (const backgroundName of backgrounds) {
+      const background = palette.get(`--fp-${backgroundName}`);
+      if (!background) {
+        failures.push(`${name} ${backgroundName} is missing`);
+        continue;
+      }
+      for (const token of tokens) {
+        const colour = palette.get(`--fp-${token}`);
+        if (!colour) failures.push(`${name} ${token} is missing`);
+        else if (contrast(colour, background) < 4.5) failures.push(`${name} ${token} on ${backgroundName}`);
       }
     }
-    expect(failures).toEqual([]);
+  }
+  return failures;
+}
+
+describe("contrast", () => {
+  test("each syntax colour meets WCAG AA on every code background", async () => {
+    expect(await failuresFor(syntaxTokens)).toEqual([]);
+  });
+
+  test("each text colour meets WCAG AA on every page and panel background", async () => {
+    expect(await failuresFor(textTokens)).toEqual([]);
   });
 });

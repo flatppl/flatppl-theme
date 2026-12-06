@@ -24,6 +24,8 @@ async function fixture(): Promise<{ root: string; source: string; output: string
     writeFile(join(source, "components.css"), ".fp-btn { color: inherit; }\n"),
     writeFile(join(source, "header.html"), "<header>FlatPPL</header>\n"),
     writeFile(join(source, "footer.html"), "<footer>GitHub</footer>\n"),
+    writeFile(join(source, "head-meta.html"), "<meta name=\"description\" content=\"{{description}}\">\n"),
+    writeFile(join(source, "404.html"), "<!doctype html>\n"),
     writeFile(join(source, "shell.css"), ".fp-shell { display: grid; }\n"),
     writeFile(join(source, "shell.js"), "export {};\n"),
     writeFile(join(source, "syntax-map.json"), "{}\n"),
@@ -35,6 +37,7 @@ async function fixture(): Promise<{ root: string; source: string; output: string
     writeFile(join(source, "assets", "favicon.ico"), "ico\n"),
     writeFile(join(source, "assets", "logo-original.png"), "original\n"),
     writeFile(join(source, "assets", "logo.svg"), "<svg/>\n"),
+    writeFile(join(source, "assets", "og-image.png"), "og\n"),
     writeFile(join(source, "assets", "site.webmanifest"), "{}\n"),
     writeFile(join(source, "assets", "wordmark.svg"), "<svg/>\n"),
   ]);
@@ -79,6 +82,7 @@ describe("release bundle", () => {
       },
     });
     expect(manifest.files.map((file: { path: string }) => file.path)).toEqual([
+      "404.html",
       "LICENSE.md",
       "LICENSES/CC-BY-4.0.txt",
       "LICENSES/MIT.txt",
@@ -90,10 +94,12 @@ describe("release bundle", () => {
       "assets/favicon.ico",
       "assets/logo-original.png",
       "assets/logo.svg",
+      "assets/og-image.png",
       "assets/site.webmanifest",
       "assets/wordmark.svg",
       "components.css",
       "footer.html",
+      "head-meta.html",
       "header.html",
       "shell.css",
       "shell.js",
