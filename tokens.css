@@ -1,29 +1,40 @@
+/* Whiteboard II */
 :root {
   color-scheme: light;
-  --fp-bg: #f7f6f2;
-  --fp-surface: #eeede7;
-  --fp-surface-2: #e6e5de;
-  --fp-text: #30332f;
-  --fp-text-strong: #252923;
-  --fp-text-muted: #5c625b;
-  --fp-text-faint: #63656b;
-  --fp-border: #dcded6;
-  --fp-border-light: #e7e8e0;
-  --fp-brand: #224535;
-  --fp-accent: #0860ca;
+  --fp-bg: #faf8f9;
+  --fp-surface: #f4eef2;
+  --fp-surface-2: #ebe6ee;
+  --fp-text: #2f2a36;
+  --fp-text-strong: #231f2a;
+  --fp-text-muted: #5f5868;
+  --fp-text-faint: #655d70;
+  --fp-border: #e4dbe3;
+  --fp-border-light: #eee7ed;
+  --fp-edge: #786b83;
+  --fp-brand: #a8326a;
+  --fp-accent: #0b6a94;
   --fp-on-accent: #fff;
-  --fp-active-bg: #eaf1fb;
-  --fp-select: rgb(8 96 202 / 20%);
+  --fp-active-bg: #fbe9ef;
+  --fp-select: rgb(245 169 184 / 40%);
+  --fp-active-line: rgb(91 206 250 / 14%);
+  --fp-progress: linear-gradient(90deg, #5bcefa, #f5a9b8);
   --fp-scrim: rgb(0 0 0 / 40%);
   --fp-shadow: 0 2px 8px rgb(0 0 0 / 15%);
 
-  --fp-syn-red: #a31515;
-  --fp-syn-yellow: #8c5c00;
-  --fp-syn-green: #367300;
-  --fp-syn-cyan: #007181;
-  --fp-syn-blue: #1c4d9a;
-  --fp-syn-purple: #6f42c1;
-  --fp-syn-comment: #6f5a4d;
+  /* Paired resize handles in the light Playground. */
+  --fp-edge-rose: #b36382;
+  --fp-edge-sky: #5182a0;
+  --fp-border-rose: #f5c9d3;
+  --fp-border-sky: #b5e3f7;
+
+  --fp-syn-red: #9c3f78;
+  --fp-syn-yellow: #005ca3;
+  --fp-syn-green: #5e56c9;
+  --fp-syn-cyan: #0b6a94;
+  --fp-syn-blue: #3f51b5;
+  --fp-syn-purple: #8e3fb0;
+  --fp-syn-comment: #615572;
+  --fp-syn-binding: #c2185b;
 
   --fp-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -59,31 +70,33 @@
   --fp-bp-narrow: 60em;
 }
 
+/* Tafelgrün II */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  /* Tafelgrün-inspired ground at the original grey Blackboard's luminance. */
-  --fp-bg: #19302b;
-  --fp-surface: #142822;
-  --fp-surface-2: #203930;
-  --fp-text: #b8c2ba;
-  --fp-text-strong: #d8dfd6;
-  --fp-text-muted: #a0b2a6;
-  --fp-text-faint: #96aa9e;
-  --fp-border: #2a463c;
-  --fp-border-light: #233b33;
-  --fp-accent: #e9a04e;
-  --fp-on-accent: #10231d;
-  --fp-active-bg: #234034;
-  --fp-select: rgb(233 160 78 / 18%);
+  --fp-bg: #102520;
+  --fp-surface: #081a17;
+  --fp-surface-2: #1c352e;
+  --fp-text: #e5eee8;
+  --fp-text-strong: #fffef4;
+  --fp-text-muted: #becdc6;
+  --fp-text-faint: #b6c8c0;
+  --fp-border: #3f6056;
+  --fp-border-light: #2c4940;
+  --fp-edge: #759b8e;
+  --fp-brand: #fffef4;
+  --fp-accent: #ffca79;
+  --fp-on-accent: #19221c;
+  --fp-active-bg: #224437;
+  --fp-select: color-mix(in srgb, var(--fp-accent) 23%, transparent);
+  --fp-active-line: color-mix(in srgb, var(--fp-text) 7%, transparent);
+  --fp-progress: var(--fp-accent);
 
-  /* Chalk on the board: Gruvbox's warm set, with the slots that used to
-     sit on the board's own green (numbers, comments' neighbours, bound
-     names) moved to cream, light blue and pink. */
-  --fp-syn-red: #fe8019;
-  --fp-syn-yellow: #fabd2f;
-  --fp-syn-green: #ebdbb2;
-  --fp-syn-cyan: #8ec5f0;
-  --fp-syn-blue: #d3869b;
-  --fp-syn-purple: #fb708f;
-  --fp-syn-comment: #8fb39c;
+  --fp-syn-red: #ffa684;
+  --fp-syn-yellow: #ffd682;
+  --fp-syn-green: #fff1bd;
+  --fp-syn-cyan: #94dafa;
+  --fp-syn-blue: #dfb7ff;
+  --fp-syn-purple: #ff9fbe;
+  --fp-syn-comment: #b5c9ca;
+  --fp-syn-binding: #d5c2ff;
 }
