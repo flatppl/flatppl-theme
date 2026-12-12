@@ -70,23 +70,23 @@
   --fp-bp-narrow: 60em;
 }
 
-/* Tafelgrün II */
+/* Slate */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --fp-bg: #102520;
-  --fp-surface: #081a17;
-  --fp-surface-2: #1c352e;
-  --fp-text: #e5eee8;
-  --fp-text-strong: #fffef4;
-  --fp-text-muted: #becdc6;
-  --fp-text-faint: #b6c8c0;
-  --fp-border: #3f6056;
-  --fp-border-light: #2c4940;
-  --fp-edge: #759b8e;
-  --fp-brand: #fffef4;
-  --fp-accent: #ffca79;
-  --fp-on-accent: #19221c;
-  --fp-active-bg: #224437;
+  --fp-bg: #202632;
+  --fp-surface: #131924;
+  --fp-surface-2: #2e3645;
+  --fp-text: #e9eef6;
+  --fp-text-strong: #fcfdff;
+  --fp-text-muted: #c8d1df;
+  --fp-text-faint: #bbc6d6;
+  --fp-border: #56647a;
+  --fp-border-light: #3c4658;
+  --fp-edge: #90a0b7;
+  --fp-brand: #fcfdff;
+  --fp-accent: #ffb3cf;
+  --fp-on-accent: #1c1c28;
+  --fp-active-bg: #3b4056;
   --fp-select: color-mix(in srgb, var(--fp-accent) 23%, transparent);
   --fp-active-line: color-mix(in srgb, var(--fp-text) 7%, transparent);
   --fp-progress: var(--fp-accent);

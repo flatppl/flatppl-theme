@@ -1,6 +1,6 @@
 # FlatPPL theme
 
-Whiteboard II (light) and Tafelgrün II (dark) share the same tokens across FlatPPL sites.
+Whiteboard II (light) and Slate (dark) share the same tokens across FlatPPL sites.
 Use `--fp-edge` for interactive boundaries and `--fp-border` for decorative rules.
 
 The [example site](https://flatppl.org/flatppl-theme/) shows the current
