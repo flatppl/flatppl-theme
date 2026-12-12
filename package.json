@@ -7,6 +7,8 @@
     "icons": "bun run scripts/build-icons.ts",
     "og-image": "bun run scripts/build-og-image.ts",
     "build": "bun run scripts/build-release.ts",
+    "rollout": "bun run scripts/rollout.ts",
+    "rollout:merge": "bun run scripts/rollout.ts --merge",
     "check": "bun test && bun run pages && bun run scripts/verify-bundle.ts dist",
     "pages": "bun run build && bun run scripts/build-pages.ts",
     "preview": "python3 -m http.server 8002",

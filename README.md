@@ -78,8 +78,35 @@ Test Python with `FLATPPL_THEME_DIR` as well. For Examples, stage `tokens.css`
 and `shell.js` in `assets/theme/` before building with Jekyll.
 
 After all six sites accept the candidate, tag the checked commit with
-`v<package version>`. The release workflow publishes the archive. Update
-these pins together and verify each Pages deployment.
+`v<package version>`. The release workflow publishes the archive.
+
+### Roll out a published release
+
+Run these commands from this repository with Bun, Node, Git, tar and
+an authenticated GitHub CLI. Configure Git commit signing and use an
+account that can push workflow changes to the six repositories.
+
+```sh
+bun run rollout v0.1.16 --dry-run
+bun run rollout v0.1.16
+```
+
+Replace the example tag with the release to deploy. The optional dry run
+prints the diffs. Both commands check the archive digest and bundle, update
+the pins in temporary clones of `main`, and run the three consumers' fetch
+checks. The second command pushes signed commits and opens PRs for the
+sites that need changes. It reuses matching open PRs.
+
+After reviewing the PRs, run the merge command to approve the rollout.
+
+```sh
+bun run rollout:merge v0.1.16
+```
+
+It checks the PR diffs, review requirements and CI results before merging.
+It squash-merges the checked revisions, waits for Pages and compares the
+live tokens and shell with the release. Python embeds the colours in HTML.
+Rerun the merge command to check sites that already use the release.
 
 | Site | Theme pin |
 | --- | --- |
@@ -88,7 +115,7 @@ these pins together and verify each Pages deployment.
 | flatppl-js | `packages/web/scripts/fetch-theme.mjs` |
 | flatppl-resources | `.github/workflows/cheatsheets.yml` |
 | flatppl-examples | `.github/workflows/pages.yml` |
-| flatppl-python | `.github/workflows/test.yml` |
+| flatppl-python | `.github/workflows/docs.yml` |
 
 Use the archive SHA-256 for the three workflow pins. For the other three,
 set `FLATPPL_THEME_NO_SIBLING=1` to test the release instead of a local checkout.
