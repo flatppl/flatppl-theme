@@ -34,6 +34,15 @@ Body text in `.fp-prose` uses `--fp-size-prose`. Every text token reaches
 WCAG AA contrast (4.5:1) on `--fp-bg`, `--fp-surface` and `--fp-surface-2` in
 both themes, and `test/contrast.test.ts` checks this.
 
+### Reading pages
+
+Add `.fp-reading` to the body. Put a labelled `nav.fp-contents` with a
+unique ID before `main`. Use `.fp-contents-list` for the section links.
+The shell adds the Contents pill and close button. Set `data-fp-sections`
+on the nav to track a flat list of headings. Nested outlines can set
+`aria-current` themselves. To remember the desktop choice, give
+`data-fp-storage` a local storage key.
+
 ### Page metadata
 
 Put `head-meta.html` in each page head and fill its placeholders with

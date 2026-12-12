@@ -48,7 +48,111 @@
     });
   }
 
+  // Article pages supply their own links. The same control opens the desktop
+  // sidebar and the mobile drawer, outside the product navigation.
+  function bindContents(nav) {
+    var mobile = matchMedia("(max-width: 60em)");
+    var main = document.querySelector("main");
+    var storage = nav.dataset.fpStorage;
+    var collapsed = false;
+    if (storage) {
+      try { collapsed = localStorage.getItem(storage) === "1"; } catch (_) {}
+    }
+
+    var controls = document.createElement("div");
+    controls.className = "fp-contents-controls";
+    controls.innerHTML = '<button type="button" class="fp-contents-toggle">' +
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Contents</button>';
+    var toggle = controls.firstElementChild;
+    toggle.setAttribute("aria-controls", nav.id);
+
+    var title = document.createElement("div");
+    title.className = "fp-contents-title";
+    title.innerHTML = 'Contents<button type="button" class="fp-btn fp-btn--icon fp-contents-close" aria-label="Collapse contents">' +
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>';
+    var close = title.firstElementChild;
+    var backdrop = document.createElement("button");
+    backdrop.className = "fp-contents-backdrop";
+    backdrop.tabIndex = -1;
+    backdrop.setAttribute("aria-label", "Close contents");
+    nav.before(controls, backdrop);
+    nav.prepend(title);
+
+    function show(open) {
+      nav.hidden = !open;
+      toggle.hidden = open;
+      toggle.setAttribute("aria-expanded", String(open));
+      backdrop.hidden = !(mobile.matches && open);
+      main.inert = !backdrop.hidden;
+    }
+
+    function choose(open) {
+      if (!mobile.matches) {
+        collapsed = !open;
+        if (storage) {
+          try {
+            if (open) localStorage.removeItem(storage);
+            else localStorage.setItem(storage, "1");
+          } catch (_) {}
+        }
+      }
+      show(open);
+      (open ? close : toggle).focus({ preventScroll: true });
+      if (open) {
+        var current = nav.querySelectorAll("a[aria-current]");
+        if (current.length) current[current.length - 1].scrollIntoView({ block: "nearest" });
+      }
+    }
+
+    function layout() { show(!mobile.matches && !collapsed); }
+    layout();
+    mobile.addEventListener("change", layout);
+    toggle.addEventListener("click", function () { choose(true); });
+    close.addEventListener("click", function () { choose(false); });
+    backdrop.addEventListener("click", function () { choose(false); });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || nav.hidden || document.querySelector("dialog[open]")) return;
+      if (mobile.matches || nav.contains(event.target) || event.target === document.body) choose(false);
+    });
+    nav.addEventListener("click", function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!target) return;
+      if (mobile.matches) show(false);
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    });
+
+    // The specification manages its own nested outline.
+    if (!nav.hasAttribute("data-fp-sections")) return;
+    var links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    var headings = links.map(function (link) {
+      return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    });
+    function markCurrent() {
+      var current = -1;
+      var end = scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 2;
+      var top = parseFloat(getComputedStyle(root).scrollPaddingTop) + 16;
+      links.forEach(function (link, index) {
+        if (link.parentElement.hidden || !headings[index]) return;
+        if (end || headings[index].getBoundingClientRect().top <= top) current = index;
+      });
+      links.forEach(function (link, index) {
+        if (index === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    // A search can hide entire topics without changing the scroll position.
+    new MutationObserver(markCurrent).observe(nav, { subtree: true, attributeFilter: ["hidden"] });
+    window.addEventListener("scroll", markCurrent, { passive: true });
+    window.addEventListener("resize", markCurrent);
+    markCurrent();
+  }
+
   function bindShell() {
+    var contents = document.querySelector(".fp-contents");
+    if (contents) bindContents(contents);
     setTheme(mode, false);
 
     document.querySelectorAll("[data-fp-theme-toggle]").forEach(function (button) {
