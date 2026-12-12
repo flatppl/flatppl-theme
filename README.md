@@ -1,6 +1,7 @@
 # FlatPPL theme
 
-Shared visual theme for the FlatPPL website, specification, and playground.
+Whiteboard II (light) and Tafelgrün II (dark) share the same tokens across FlatPPL sites.
+Use `--fp-edge` for interactive boundaries and `--fp-border` for decorative rules.
 
 The [example site](https://flatppl.org/flatppl-theme/) shows the current
 shell, theme switch, syntax colours, and shared components.
@@ -69,12 +70,28 @@ bun run preview
 Open `http://localhost:8002/preview/` for the shell preview.
 
 `bun run build` writes `dist/manifest.json` with the source commit and a
-SHA-256 digest for every bundled file. Consumers commit the complete `dist/`
-tree under `vendor/flatppl-theme/` and verify its manifest in their own build
-tool. `scripts/verify-bundle.ts` checks release candidates in this repository.
+SHA-256 digest for every bundled file. Test the bundle with `FLATPPL_THEME_DIR`
+in Site, Spec, Learn and Playground. Run `bun run scripts/verify-bundle.ts dist`
+to check the bundle here.
 
-Tags matching `v*` create a release archive after the full check passes. Do not
-create a tag until every consumer accepts the bundle candidate.
+Test Python with `FLATPPL_THEME_DIR` as well. For Examples, stage `tokens.css`
+and `shell.js` in `assets/theme/` before building with Jekyll.
+
+After all six sites accept the candidate, tag the checked commit with
+`v<package version>`. The release workflow publishes the archive. Update
+these pins together and verify each Pages deployment.
+
+| Site | Theme pin |
+| --- | --- |
+| flatppl.github.io | `src/fetch-theme.ts` |
+| flatppl-design | `docs/templates/fetch-theme.js` |
+| flatppl-js | `packages/web/scripts/fetch-theme.mjs` |
+| flatppl-resources | `.github/workflows/cheatsheets.yml` |
+| flatppl-examples | `.github/workflows/pages.yml` |
+| flatppl-python | `.github/workflows/test.yml` |
+
+Use the archive SHA-256 for the three workflow pins. For the other three,
+set `FLATPPL_THEME_NO_SIBLING=1` to test the release instead of a local checkout.
 
 ## Licensing
 

@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const syntaxTokens = ["red", "yellow", "green", "cyan", "blue", "purple", "comment"].map((token) => `syn-${token}`);
-const textTokens = ["text", "text-strong", "text-muted", "text-faint", "accent"];
+const syntaxTokens = ["red", "yellow", "green", "cyan", "blue", "purple", "comment", "binding"].map((token) => `syn-${token}`);
+const textTokens = ["text", "text-strong", "text-muted", "text-faint", "accent", "brand"];
 // Code blocks sit on surface and inline code on surface-2.
 const backgrounds = ["bg", "surface", "surface-2"];
 
@@ -32,7 +32,7 @@ async function palettes(): Promise<[string, Map<string, string>][]> {
   return [["light", light], ["dark", dark]];
 }
 
-async function failuresFor(tokens: string[]): Promise<string[]> {
+async function failuresFor(tokens: string[], minimum = 4.5): Promise<string[]> {
   const failures: string[] = [];
   for (const [name, palette] of await palettes()) {
     for (const backgroundName of backgrounds) {
@@ -44,7 +44,7 @@ async function failuresFor(tokens: string[]): Promise<string[]> {
       for (const token of tokens) {
         const colour = palette.get(`--fp-${token}`);
         if (!colour) failures.push(`${name} ${token} is missing`);
-        else if (contrast(colour, background) < 4.5) failures.push(`${name} ${token} on ${backgroundName}`);
+        else if (contrast(colour, background) < minimum) failures.push(`${name} ${token} on ${backgroundName}`);
       }
     }
   }
@@ -58,5 +58,9 @@ describe("contrast", () => {
 
   test("each text colour meets WCAG AA on every page and panel background", async () => {
     expect(await failuresFor(textTokens)).toEqual([]);
+  });
+
+  test("control edges stand out against each background", async () => {
+    expect(await failuresFor(["edge"], 3)).toEqual([]);
   });
 });

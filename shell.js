@@ -5,7 +5,7 @@
   var storageKey = "flatppl-theme";
   var systemTheme = matchMedia("(prefers-color-scheme: dark)");
   var modes = ["system", "light", "dark"];
-  var labels = { system: "System", light: "Whiteboard", dark: "Blackboard" };
+  var labels = { system: "System", light: "Whiteboard II", dark: "Tafelgrün II" };
   var sharedDomain = location.hostname === "flatppl.org" || location.hostname.endsWith(".flatppl.org");
   root.dataset.fpShellJs = "";
 

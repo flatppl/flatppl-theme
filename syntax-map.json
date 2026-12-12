@@ -27,7 +27,14 @@
       "cssVariable": "--fp-syn-cyan",
       "textMateScopes": ["entity.name.type.kernel", "variable.other.placeholder", "variable.other.hole"],
       "pandocClasses": ["dt", "an", "re"],
-      "webClasses": ["tok-dist", "tok-placeholder", "tok-hole", "tok-ident-binding"]
+      "webClasses": ["tok-dist", "tok-placeholder", "tok-hole"]
+    },
+    {
+      "token": "binding",
+      "cssVariable": "--fp-syn-binding",
+      "textMateScopes": [],
+      "pandocClasses": [],
+      "webClasses": ["tok-ident-binding"]
     },
     {
       "token": "blue",

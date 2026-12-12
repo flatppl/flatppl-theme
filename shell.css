@@ -1,6 +1,7 @@
 html {
   background: var(--fp-bg);
   color: var(--fp-text);
+  scrollbar-color: var(--fp-edge) transparent;
   font-family: var(--fp-font-sans);
 }
 
