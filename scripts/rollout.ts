@@ -15,7 +15,7 @@ type Site = {
 const sites: Site[] = [
   { repo: "flatppl.github.io", workflow: "pages.yml", url: "https://flatppl.org/", script: "src/fetch-theme.ts" },
   { repo: "flatppl-design", workflow: "deploy-docs.yml", url: "https://spec.flatppl.org/", script: "docs/templates/fetch-theme.js" },
-  { repo: "flatppl-js", workflow: "pages.yml", url: "https://live.flatppl.org/", script: "packages/web/scripts/fetch-theme.mjs" },
+  { repo: "flatppl-js", workflow: "pages.yml", url: "https://live.flatppl.org/", script: "packages/web/scripts/fetch-theme.mts" },
   { repo: "flatppl-resources", workflow: "cheatsheets.yml", url: "https://learn.flatppl.org/" },
   { repo: "flatppl-examples", workflow: "pages.yml", url: "https://flatppl.org/flatppl-examples/" },
   { repo: "flatppl-python", workflow: "docs.yml", url: "https://flatppl.org/flatppl-python/" },
