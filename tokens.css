@@ -84,7 +84,7 @@
   --fp-border-light: #3c4658;
   --fp-edge: #90a0b7;
   --fp-brand: #fcfdff;
-  --fp-accent: #ffb3cf;
+  --fp-accent: #7ae1bd;
   --fp-on-accent: #1c1c28;
   --fp-active-bg: #3b4056;
   --fp-select: color-mix(in srgb, var(--fp-accent) 23%, transparent);
@@ -96,7 +96,7 @@
   --fp-syn-green: #fff1bd;
   --fp-syn-cyan: #94dafa;
   --fp-syn-blue: #dfb7ff;
-  --fp-syn-purple: #ff9fbe;
+  --fp-syn-purple: #7ae1bd;
   --fp-syn-comment: #b5c9ca;
   --fp-syn-binding: #d5c2ff;
 }
