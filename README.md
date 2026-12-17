@@ -121,7 +121,7 @@ Rerun the merge command to check sites that already use the release.
 | --- | --- |
 | flatppl.github.io | `src/fetch-theme.ts` |
 | flatppl-design | `docs/templates/fetch-theme.js` |
-| flatppl-js | `packages/web/scripts/fetch-theme.mjs` |
+| flatppl-js | `packages/web/scripts/fetch-theme.mts` |
 | flatppl-resources | `.github/workflows/cheatsheets.yml` |
 | flatppl-examples | `.github/workflows/pages.yml` |
 | flatppl-python | `.github/workflows/docs.yml` |
