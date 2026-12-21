@@ -221,12 +221,12 @@ html {
   }
 
   .fp-product-nav {
-    flex-basis: calc(100% + 2 * var(--fp-gutter));
+    flex-basis: 100%;
     flex-direction: column;
     gap: 0;
     align-items: stretch;
-    margin: 0 calc(-1 * var(--fp-gutter));
-    padding: 0 var(--fp-gutter) 0.75rem;
+    margin: 0;
+    padding-bottom: 0.75rem;
   }
 
   :root[data-fp-shell-js] .fp-product-nav {

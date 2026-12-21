@@ -1,40 +1,41 @@
-/* Whiteboard II */
+/* Whiteboard III */
 :root {
   color-scheme: light;
-  --fp-bg: #faf8f9;
-  --fp-surface: #f4eef2;
-  --fp-surface-2: #ebe6ee;
+  --fp-bg: #f9fbfe;
+  --fp-surface: #edf4fc;
+  --fp-surface-2: #e4edf9;
   --fp-text: #2f2a36;
   --fp-text-strong: #231f2a;
   --fp-text-muted: #5f5868;
   --fp-text-faint: #655d70;
-  --fp-border: #e4dbe3;
-  --fp-border-light: #eee7ed;
-  --fp-edge: #786b83;
-  --fp-brand: #a8326a;
+  --fp-border: #d5e0ed;
+  --fp-border-light: #e5edf6;
+  --fp-edge: #637992;
+  --fp-brand: #1056bd;
   --fp-accent: #0b6a94;
   --fp-on-accent: #fff;
-  --fp-active-bg: #fbe9ef;
-  --fp-select: rgb(245 169 184 / 40%);
+  --fp-active-bg: #deedff;
+  --fp-select: rgb(105 173 250 / 32%);
   --fp-active-line: rgb(91 206 250 / 14%);
-  --fp-progress: linear-gradient(90deg, #5bcefa, #f5a9b8);
+  --fp-progress: linear-gradient(90deg, #5bcefa, #2877c7);
   --fp-scrim: rgb(0 0 0 / 40%);
   --fp-shadow: 0 2px 8px rgb(0 0 0 / 15%);
 
-  /* Paired resize handles in the light Playground. */
+  /* Playground resize handles. */
   --fp-edge-rose: #b36382;
   --fp-edge-sky: #5182a0;
   --fp-border-rose: #f5c9d3;
   --fp-border-sky: #b5e3f7;
 
   --fp-syn-red: #9c3f78;
+  --fp-syn-string: #046379;
   --fp-syn-yellow: #005ca3;
   --fp-syn-green: #5e56c9;
   --fp-syn-cyan: #0b6a94;
   --fp-syn-blue: #3f51b5;
   --fp-syn-purple: #8e3fb0;
   --fp-syn-comment: #615572;
-  --fp-syn-binding: #c2185b;
+  --fp-syn-binding: #1056bd;
 
   --fp-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -92,6 +93,7 @@
   --fp-progress: var(--fp-accent);
 
   --fp-syn-red: #ffa684;
+  --fp-syn-string: #ffa684;
   --fp-syn-yellow: #ffd682;
   --fp-syn-green: #fff1bd;
   --fp-syn-cyan: #94dafa;
