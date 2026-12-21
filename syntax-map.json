@@ -4,8 +4,15 @@
     {
       "token": "red",
       "cssVariable": "--fp-syn-red",
+      "textMateScopes": [],
+      "pandocClasses": ["er"],
+      "webClasses": []
+    },
+    {
+      "token": "string",
+      "cssVariable": "--fp-syn-string",
       "textMateScopes": ["string.quoted", "constant.character.escape"],
-      "pandocClasses": ["st", "ch", "ss", "sc", "er"],
+      "pandocClasses": ["st", "ch", "ss", "sc"],
       "webClasses": ["tok-string"]
     },
     {

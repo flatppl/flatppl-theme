@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const syntaxTokens = ["red", "yellow", "green", "cyan", "blue", "purple", "comment", "binding"].map((token) => `syn-${token}`);
+const syntaxTokens = ["red", "string", "yellow", "green", "cyan", "blue", "purple", "comment", "binding"].map((token) => `syn-${token}`);
 const textTokens = ["text", "text-strong", "text-muted", "text-faint", "accent", "brand"];
 // Code blocks sit on surface and inline code on surface-2.
 const backgrounds = ["bg", "surface", "surface-2"];
